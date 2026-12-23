@@ -10,29 +10,26 @@ export const EASE_OUT = [0.16, 1, 0.3, 1] as const;
  * Screen readers still read it as one heading.
  */
 export function RevealHeading({
-  as = 'h2',
   id,
   className,
   children,
   delay = 0,
-  play,
 }: {
-  as?: 'h1' | 'h2';
   id?: string;
   className?: string;
   children: string;
   delay?: number;
-  /** Set to control when it plays (the hero waits for the intro); otherwise it plays when scrolled into view. */
-  play?: boolean;
 }) {
-  const Tag = as === 'h1' ? motion.h1 : motion.h2;
   const words = children.split(' ');
-  const trigger =
-    play === undefined
-      ? { initial: 'hidden', whileInView: 'shown', viewport: { once: true, amount: 0.6 } }
-      : { initial: 'hidden', animate: play ? 'shown' : 'hidden' };
   return (
-    <Tag id={id} className={className} {...trigger} transition={{ staggerChildren: 0.07, delayChildren: delay }}>
+    <motion.h2
+      id={id}
+      className={className}
+      initial="hidden"
+      whileInView="shown"
+      viewport={{ once: true, amount: 0.6 }}
+      transition={{ staggerChildren: 0.07, delayChildren: delay }}
+    >
       {words.map((word, i) => (
         <span key={i}>
           <span className="-mb-[0.12em] inline-block overflow-hidden pb-[0.12em] align-bottom">
@@ -47,7 +44,7 @@ export function RevealHeading({
           {i < words.length - 1 ? ' ' : null}
         </span>
       ))}
-    </Tag>
+    </motion.h2>
   );
 }
 

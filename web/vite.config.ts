@@ -19,6 +19,6 @@ export default defineConfig({
     },
   },
   // Source maps are only used to list the open-source licenses; the publish workflow deletes them.
-  // The 3D intro (three.js) is its own file of about 550 kB, loaded only while the intro shows.
+  // The site is one script of about 650 kB (React, animations and the liquid hero), so allow for it.
   build: { sourcemap: 'hidden', chunkSizeWarningLimit: 700 },
 });

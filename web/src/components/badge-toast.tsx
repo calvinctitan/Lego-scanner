@@ -6,18 +6,17 @@ import { useBadges, type Badge } from '@/lib/badges';
 import { markBadgesSeen, useProgress } from '@/lib/progress';
 
 /** A little pop-up when you earn a badge. It doesn't block anything and goes away by itself. */
-export function BadgeToast({ paused }: { paused: boolean }) {
+export function BadgeToast() {
   const badges = useBadges();
   const { seenBadges } = useProgress();
   const [shown, setShown] = useState<Badge[] | null>(null);
 
   useEffect(() => {
-    if (paused) return;
     const fresh = badges.filter((b) => b.earned && !seenBadges.includes(b.badge.id)).map((b) => b.badge);
     if (!fresh.length) return;
     markBadgesSeen(fresh.map((b) => b.id));
     setShown(fresh);
-  }, [badges, seenBadges, paused]);
+  }, [badges, seenBadges]);
 
   useEffect(() => {
     if (!shown) return;

@@ -288,7 +288,7 @@ The test website is built from this repository and published free on **GitHub Pa
 
 Scanning on the website stays off until you add the `SCAN_SERVER_URL` repository variable (see [Scanning on the website](#scanning-on-the-website-invite-only-and-free)). Never put an AI key or an access code on GitHub: they belong only in Vercel.
 
-**Editing the website:** the code is in the `web/` folder (React, TypeScript, Tailwind CSS and shadcn/ui components, with Framer Motion for the animations, three.js for the 3D intro in `web/src/components/intro/` and Lenis for smooth scrolling). To try changes on your computer:
+**Editing the website:** the code is in the `web/` folder (React, TypeScript, Tailwind CSS and shadcn/ui components, with Framer Motion for the animations and Lenis for smooth scrolling). To try changes on your computer:
 ```bash
 cd web
 npm install
@@ -300,7 +300,7 @@ Then open the address it prints (usually <http://localhost:5173/>). New shadcn c
 
 ## Using the app
 
-- **On the website:** a 3D intro builds "LEGARÁ" out of bricks; click anywhere (or press Enter) and they fly apart into the site. It plays once per visit; add `?intro=1` to the address (or use **Play the intro again** in the footer) to see it again. The first screen then shows a pile of bricks with one gold brick on top: move the pointer (or a finger) over it and the bricks turn into loose studs that flow and settle back. **Scan** comes next, right under that first screen. Newer extras, all saved only in your browser:
+- **On the website:** the first screen shows a pile of bricks with one gold brick on top: move the pointer (or a finger) over it and the bricks turn into loose studs that flow and settle back. **Scan** comes next, right under that first screen. Newer extras, all saved only in your browser:
   - **Light or dark:** the sun/moon button at the top right switches between automatic, light and dark.
   - **Figure of the day:** a different figure at the top of the Market each day.
   - **Higher or lower?:** a game below the Market. Pick the figure that sells for more and build a streak.
@@ -431,7 +431,7 @@ Reinstalling the app resets that counter, so real limits need to be checked by t
 
 ```
 web/                     The website (the main app): React + TypeScript + Tailwind + shadcn/ui + Framer Motion,
-                         three.js for the 3D intro and Lenis for smooth scrolling
+                         and Lenis for smooth scrolling
   src/App.tsx            The page: header, hero, scan, market, every minifigure, about, footer
   src/components/        Its parts (market.tsx, figure-sheet.tsx, scan-section.tsx, stud-mosaic.tsx…)
   src/components/ui/     shadcn/ui components, including the halftone stud footer and the liquid hero

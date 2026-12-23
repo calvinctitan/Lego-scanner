@@ -1,4 +1,4 @@
-import { AnimatePresence, LayoutGroup, MotionConfig } from 'framer-motion';
+import { LayoutGroup, MotionConfig } from 'framer-motion';
 import { useCallback, useEffect, useState } from 'react';
 
 import { AboutSection } from '@/components/about-section';
@@ -7,7 +7,6 @@ import { Catalog } from '@/components/catalog';
 import { CompareDialog, CompareTray } from '@/components/compare';
 import { FigureSheet } from '@/components/figure-sheet';
 import { Hero } from '@/components/hero';
-import { Intro } from '@/components/intro/intro';
 import { Market } from '@/components/market';
 import { PriceQuiz } from '@/components/price-quiz';
 import { ScanSection } from '@/components/scan-section';
@@ -24,35 +23,17 @@ function figureFromUrl(): string | null {
   return id && getFigure(id) ? id : null;
 }
 
-const INTRO_SEEN = 'legara.introSeen.v1';
-
-/**
- * The intro plays once per visit (per browser tab). It's skipped for links straight to a figure or a
- * section, and `?intro=1` plays it again.
- */
-function introWanted(): boolean {
-  const params = new URLSearchParams(window.location.search);
-  if (params.has('intro')) return params.get('intro') !== '0';
-  if (params.get('figure') || window.location.hash) return false;
-  try {
-    return window.sessionStorage.getItem(INTRO_SEEN) !== '1';
-  } catch {
-    return true;
-  }
-}
-
 export default function App() {
   const [openId, setOpenId] = useState<string | null>(figureFromUrl);
-  const [intro, setIntro] = useState(introWanted);
   const [shelfOpen, setShelfOpen] = useState(false);
   const [compareOpen, setCompareOpen] = useState(false);
 
-  const lenis = useSmoothScroll(intro || openId !== null || shelfOpen || compareOpen);
+  const lenis = useSmoothScroll(openId !== null || shelfOpen || compareOpen);
 
   // A link to a section (like …/#scan in a code email) jumps there once the page has drawn.
   useEffect(() => {
     const id = decodeURIComponent(window.location.hash.slice(1));
-    if (!id || intro) return;
+    if (!id) return;
     const el = document.getElementById(id);
     if (!el) return;
     const t = window.setTimeout(() => {
@@ -73,21 +54,6 @@ export default function App() {
   useEffect(() => {
     if (openId) rememberViewed(openId);
   }, [openId]);
-
-  const enter = useCallback(() => {
-    try {
-      window.sessionStorage.setItem(INTRO_SEEN, '1');
-    } catch {
-      // Private mode: the intro may just play again next time.
-    }
-    const url = new URL(window.location.href);
-    if (url.searchParams.has('intro')) {
-      url.searchParams.delete('intro');
-      window.history.replaceState(window.history.state, '', url);
-    }
-    window.scrollTo(0, 0);
-    setIntro(false);
-  }, []);
 
   const open = useCallback((id: string) => {
     const url = new URL(window.location.href);
@@ -123,22 +89,19 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <LayoutGroup>
-        {/* While the intro is up, the site under it can't be reached by keyboard or screen reader. */}
-        <div inert={intro}>
-          <SiteHeader onOpenShelf={() => setShelfOpen(true)} />
-          <main>
-            <Hero ready={!intro} />
-            <ScanSection onOpen={open} />
-            <Market onOpen={open} />
-            <PriceQuiz onOpen={open} />
-            <Catalog />
-            <AboutSection />
-          </main>
-          <SiteFooter />
-        </div>
+        <SiteHeader onOpenShelf={() => setShelfOpen(true)} />
+        <main>
+          <Hero />
+          <ScanSection onOpen={open} />
+          <Market onOpen={open} />
+          <PriceQuiz onOpen={open} />
+          <Catalog />
+          <AboutSection />
+        </main>
+        <SiteFooter />
         <FigureSheet figure={figure} onClose={close} onOpen={open} />
         <ShelfDrawer open={shelfOpen} onOpenChange={setShelfOpen} onOpenFigure={openFromShelf} />
-        <CompareTray onCompare={() => setCompareOpen(true)} hidden={intro || openId !== null || shelfOpen || compareOpen} />
+        <CompareTray onCompare={() => setCompareOpen(true)} hidden={openId !== null || shelfOpen || compareOpen} />
         <CompareDialog
           open={compareOpen}
           onOpenChange={setCompareOpen}
@@ -147,8 +110,7 @@ export default function App() {
             open(id);
           }}
         />
-        <BadgeToast paused={intro} />
-        <AnimatePresence>{intro ? <Intro key="intro" onEnter={enter} /> : null}</AnimatePresence>
+        <BadgeToast />
       </LayoutGroup>
     </MotionConfig>
   );

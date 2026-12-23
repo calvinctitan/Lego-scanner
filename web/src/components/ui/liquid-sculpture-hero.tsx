@@ -13,7 +13,6 @@
  *   this site, and Google Fonts are no longer loaded by default: the site promises no third-party requests.
  * - `studs` gives each particle a small highlight, so loose material reads as glossy studs.
  * - `children` are shown under the buttons (Legará puts its fan-project notice there).
- * - Turning `intro` on later replays the assembly, so it can start when the 3D intro hands over.
  * - `aspect` and `backdropAdvance` stop the picture and the backdrop word shifting while things load.
  * - The inline SVG icons are lucide-react icons.
  * - `idleAfter` lets the material come to rest when the pointer stops moving. The original keeps it
@@ -730,8 +729,6 @@ class LiquidEngine {
     const rebuild =
       (o.density !== undefined && o.density !== this.opts.density) ||
       (o.imgBg !== undefined && String(o.imgBg) !== String(this.opts.imgBg))
-    // Legará: switching the intro on after the picture has loaded plays the assembly then
-    const playIntro = o.intro === true && !this.opts.intro
     this.opts = { ...this.opts, ...o }
     if (rebuild && this.ready && this.lastImage) {
       try {
@@ -740,7 +737,6 @@ class LiquidEngine {
         this.onFail()
       }
     }
-    if (playIntro && this.ready && !this.lost && !this.opts.reducedMotion) this.startIntro()
     this.wake()
   }
 
@@ -1141,7 +1137,7 @@ export interface SculptureHeroProps {
   ambientIntensity?: number
   /** 0.25 – 3 */
   speed?: number
-  /** Assembly animation on load (or, in Legará, when this is switched on later). */
+  /** Assembly animation on load. */
   intro?: boolean
   /** Legará: after this many milliseconds without the pointer moving, the material settles as if the
    *  pointer had left, and drawing stops until it moves again. 0 (the default) never does, like the original. */
